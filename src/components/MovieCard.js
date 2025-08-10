@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "../styles.css";
 
-export default function MovieCard({ movie }) {
+export default function MovieCard({ movie, isWatchlisted, toggleWatchlist }) {
   const handleError = (e) => {
     e.target.src = "images/default.png";
   };
@@ -10,6 +10,9 @@ export default function MovieCard({ movie }) {
 
     if (rating >= 5 && rating < 8) return "rating-ok";
     return "rating-bad";
+  };
+  const getGenreClass = (rating) => {
+    return rating.toLowerCase().replace(/\s+/g, "-");
   };
   return (
     <>
@@ -21,10 +24,28 @@ export default function MovieCard({ movie }) {
         />
         <div className="movie-card-info">
           <h3 className="movie-title">{movie.title}</h3>
-          <p className="movie-description">{movie.description}</p>
-          <p className={`movie-card-rating ${getRatingClass(movie.rating)}`}>
-            {movie.rating}
-          </p>
+          <div>
+            <span className="movie-card-genre">{movie.genre}</span>
+            <span
+              className={`movie-card-rating ${getRatingClass(movie.rating)}`}
+            >
+              {movie.rating}
+            </span>
+          </div>
+          <label className="switch">
+            <input
+              type="checkbox"
+              checked={isWatchlisted}
+              onChange={() => {
+                toggleWatchlist(movie.id);
+              }}
+            ></input>
+            <span className="slider">
+              <span className="slider-label">
+                {isWatchlisted ? "In Watchlist" : "Add to Watchlist"}
+              </span>
+            </span>
+          </label>
         </div>
       </div>
     </>
