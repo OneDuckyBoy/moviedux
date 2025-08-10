@@ -1,3 +1,8 @@
+# what is this project?
+
+this project is a small tutorial project aimed to help me learn React. it is very simple and was from a udemy course named: "React 18 Course 2025 - Learn React JS the fast way
+"
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
